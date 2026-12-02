@@ -2,47 +2,13 @@ import React, { StrictMode } from 'react';
 import { render, renderHook } from '@testing-library/react-native';
 import RenderHTML from '../../RenderHTML';
 import { RenderHTMLProps } from '../../shared-types';
-import useProfiler, { hasSameContent } from '../useProfiler';
+import useProfiler from '../useProfiler';
 
 function getRerenderWarnings() {
   return (console.warn as jest.Mock).mock.calls
     .map(([m]) => m)
     .filter((m) => typeof m === 'string' && m.startsWith('You seem to pass'));
 }
-
-describe('hasSameContent', () => {
-  it('should compare nested plain objects and arrays structurally', () => {
-    expect(
-      hasSameContent({ p: { color: 'red' } }, { p: { color: 'red' } })
-    ).toBe(true);
-    expect(hasSameContent([1, { a: 2 }], [1, { a: 2 }])).toBe(true);
-    expect(
-      hasSameContent({ p: { color: 'red' } }, { p: { color: 'blue' } })
-    ).toBe(false);
-    expect(hasSameContent({ a: 1 }, { a: 1, b: 2 })).toBe(false);
-    expect(hasSameContent([1], { 0: 1 })).toBe(false);
-  });
-  it('should consider functions with identical source equal', () => {
-    const make = () => () => 1;
-    expect(hasSameContent(make(), make())).toBe(true);
-    expect(
-      hasSameContent(
-        () => 1,
-        () => 2
-      )
-    ).toBe(false);
-  });
-  it('should not inspect class instances', () => {
-    expect(hasSameContent(new Date(0), new Date(0))).toBe(false);
-  });
-  it('should terminate on cyclic structures', () => {
-    const a: any = {};
-    a.self = a;
-    const b: any = {};
-    b.self = b;
-    expect(() => hasSameContent(a, b)).not.toThrow();
-  });
-});
 
 describe('useProfiler', () => {
   beforeEach(() => {
@@ -93,6 +59,46 @@ describe('useProfiler', () => {
     );
     expect(message).toContain('useMemo or useCallback');
     expect(message).not.toContain('onTTreeChange');
+  });
+
+  it('should compare nested objects and arrays by content', () => {
+    const profile = setup();
+    for (let i = 0; i < 3; i++) {
+      profile({ tagsStyles: { p: { color: 'red' } }, list: [1, { a: 2 }] });
+    }
+    expect(console.warn).toHaveBeenCalledTimes(1);
+    const message = (console.warn as jest.Mock).mock.calls[0][0] as string;
+    expect(message).toContain('new "tagsStyles" and "list" values');
+  });
+
+  it('should treat functions with different source as genuine changes', () => {
+    const profile = setup();
+    profile({ onPress: () => 1 });
+    profile({ onPress: () => 2 });
+    profile({ onPress: () => 3 });
+    expect(console.warn).not.toHaveBeenCalled();
+  });
+
+  it('should not inspect class instances', () => {
+    const profile = setup();
+    for (let i = 0; i < 3; i++) {
+      profile({ date: new Date(0) });
+    }
+    expect(console.warn).not.toHaveBeenCalled();
+  });
+
+  it('should terminate on cyclic structures', () => {
+    const profile = setup();
+    const makeCyclic = () => {
+      const o: any = {};
+      o.self = o;
+      return o;
+    };
+    expect(() => {
+      for (let i = 0; i < 3; i++) {
+        profile({ cyclic: makeCyclic() });
+      }
+    }).not.toThrow();
   });
 
   it('should list several recreated props in one warning', () => {
