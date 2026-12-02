@@ -35,9 +35,10 @@ export default function RenderHTMLConfigProvider(
     ...sharedProps
   } = props;
   const engine = useAmbientTRenderEngine();
-  const profile = useProfiler({ prop: 'remoteErrorView or remoteLoadingView' });
+  const profile = useProfiler({});
   const sourceLoaderConfig = useMemo(() => {
-    typeof __DEV__ === 'boolean' && __DEV__ && profile();
+    typeof __DEV__ === 'boolean' && __DEV__ &&
+      profile({ remoteErrorView, remoteLoadingView });
     return {
       remoteErrorView: remoteErrorView || defaultRenderError,
       remoteLoadingView: remoteLoadingView || defaultRenderLoading

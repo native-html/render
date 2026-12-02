@@ -33,9 +33,9 @@ export default function RenderRegistryProvider({
   elementModels: HTMLElementModelRecord;
   renderers?: CustomTagRendererRecord;
 }>) {
-  const profile = useProfiler({ prop: 'renderers' });
+  const profile = useProfiler({});
   const registry = useMemo(() => {
-    typeof __DEV__ === 'boolean' && __DEV__ && profile();
+    typeof __DEV__ === 'boolean' && __DEV__ && profile({ renderers });
     return new RenderRegistry(renderers, elementModels);
   }, [renderers, elementModels, profile]);
   return (

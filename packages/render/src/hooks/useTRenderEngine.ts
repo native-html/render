@@ -57,8 +57,7 @@ export default function useTRenderEngine({
 }: TRenderEngineConfig) {
   const profile = useProfiler({ name: 'TRenderEngineProvider' });
   return useMemo(() => {
-    typeof __DEV__ === 'boolean' && __DEV__ && profile();
-    return buildTREFromConfig({
+    const config: TRenderEngineConfig = {
       allowedStyles,
       baseStyle,
       classesStyles,
@@ -79,7 +78,9 @@ export default function useTRenderEngine({
       setMarkersForTNode,
       systemFonts,
       tagsStyles
-    });
+    };
+    typeof __DEV__ === 'boolean' && __DEV__ && profile(config);
+    return buildTREFromConfig(config);
   }, [
     profile,
     allowedStyles,
