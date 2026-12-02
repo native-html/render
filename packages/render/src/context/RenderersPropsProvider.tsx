@@ -31,9 +31,10 @@ export function useRendererProps<
 export default function RenderersPropsProvider(
   props: PropsWithChildren<RenderHTMLPassedProps>
 ) {
-  const profile = useProfiler({ prop: 'renderersProps' });
+  const profile = useProfiler({});
   const mergedRenderersProps = useMemo(() => {
-    typeof __DEV__ === 'boolean' && __DEV__ && profile();
+    typeof __DEV__ === 'boolean' && __DEV__ &&
+      profile({ renderersProps: props.renderersProps });
     return mergeDeepRight(defaultRendererProps, props.renderersProps || {});
   }, [props.renderersProps, profile]);
   return React.createElement(

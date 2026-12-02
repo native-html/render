@@ -110,7 +110,7 @@ export default function PageFAQ() {
         </Section>
       </Chapter>
       <Chapter title="Troubleshooting">
-        <Section title="Warning: You seem to update the X prop of the Y component in short periods of time...">
+        <Section title="Warning: You seem to pass a new X value with identical content to the Y component on every render...">
           <Paragraph>
             There is a detailed explaination for this warning here:{' '}
             <Hyperlink url="https://stackoverflow.com/q/68966120/2779871">
