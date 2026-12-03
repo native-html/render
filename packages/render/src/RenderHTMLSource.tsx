@@ -78,11 +78,10 @@ const RenderHTMLSource = memo(
     contentWidth,
     ...props
   }: RenderHTMLSourceProps) {
-    const profile = useProfiler({
-      prop: 'onDocumentMetadataLoaded or onTTreeChange'
-    });
+    const profile = useProfiler({});
     const ttreeEvents: TTreeEvents = useMemo(() => {
-      typeof __DEV__ === 'boolean' && __DEV__ && profile();
+      typeof __DEV__ === 'boolean' && __DEV__ &&
+        profile({ onDocumentMetadataLoaded, onTTreeChange });
       return {
         onDocumentMetadataLoaded,
         onTTreeChange
