@@ -4,15 +4,23 @@ import RenderHTML from '../../RenderHTML';
 import { RenderHTMLProps } from '../../shared-types';
 import useProfiler from '../useProfiler';
 
+declare const performance: { now: () => number };
+
 function getRerenderWarnings() {
   return (console.warn as jest.Mock).mock.calls
     .map(([m]) => m)
-    .filter((m) => typeof m === 'string' && m.startsWith('You seem to pass'));
+    .filter((m) => typeof m === 'string' && m.startsWith('You seem to update'));
 }
 
 describe('useProfiler', () => {
+  let now = 1000;
   beforeEach(() => {
+    now = 1000;
+    jest.spyOn(performance, 'now').mockImplementation(() => now);
     console.warn = jest.fn();
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   function setup() {
@@ -28,87 +36,63 @@ describe('useProfiler', () => {
     expect(console.warn).not.toHaveBeenCalled();
   });
 
-  it('should not warn when a value is recreated only once', () => {
-    const profile = setup();
-    profile({ tagsStyles: { p: { color: 'red' } } });
-    profile({ tagsStyles: { p: { color: 'red' } } });
-    expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  it('should not warn when content genuinely changes', () => {
+  it('should not warn when updates are spaced out', () => {
     const profile = setup();
     for (let i = 0; i < 5; i++) {
-      profile({ baseStyle: { opacity: i / 5 } });
+      profile({ renderers: {} });
+      now += 100;
     }
     expect(console.warn).not.toHaveBeenCalled();
   });
 
-  it('should warn once per prop, naming only recreated props', () => {
+  it('should warn on a fast update, even when the value genuinely changes', () => {
+    const profile = setup();
+    profile({ baseStyle: { fontSize: 10 } });
+    now += 12.5;
+    profile({ baseStyle: { fontSize: 11 } });
+    expect(console.warn).toHaveBeenCalledTimes(1);
+    const message = (console.warn as jest.Mock).mock.calls[0][0] as string;
+    expect(message).toContain('the "baseStyle" prop of the "Comp" component');
+    expect(message).toContain('last update was 12.50ms ago');
+    expect(message).toContain('useMemo or useCallback');
+  });
+
+  it('should warn once per prop, naming only the props that changed', () => {
     const profile = setup();
     const stable = () => {};
     for (let i = 0; i < 6; i++) {
-      profile({
-        renderersProps: { a: { onPress() {} } },
-        onTTreeChange: stable
-      });
+      profile({ renderersProps: {}, onTTreeChange: stable });
+      now += 10;
     }
     expect(console.warn).toHaveBeenCalledTimes(1);
     const message = (console.warn as jest.Mock).mock.calls[0][0] as string;
-    expect(message).toContain(
-      'a new "renderersProps" value with identical content to the "Comp" component'
-    );
-    expect(message).toContain('useMemo or useCallback');
+    expect(message).toContain('the "renderersProps" prop');
     expect(message).not.toContain('onTTreeChange');
   });
 
-  it('should compare nested objects and arrays by content', () => {
+  it('should time each prop separately', () => {
     const profile = setup();
-    for (let i = 0; i < 3; i++) {
-      profile({ tagsStyles: { p: { color: 'red' } }, list: [1, { a: 2 }] });
-    }
+    const b = {};
+    profile({ a: {}, b });
+    now += 100;
+    profile({ a: {}, b });
+    now += 10;
+    // "b" changes for the first time since mount, "a" changed 10ms ago.
+    profile({ a: {}, b: {} });
     expect(console.warn).toHaveBeenCalledTimes(1);
     const message = (console.warn as jest.Mock).mock.calls[0][0] as string;
-    expect(message).toContain('new "tagsStyles" and "list" values');
+    expect(message).toContain('the "a" prop');
+    expect(message).not.toContain('"b"');
   });
 
-  it('should treat functions with different source as genuine changes', () => {
+  it('should list several fast-updated props in one warning', () => {
     const profile = setup();
-    profile({ onPress: () => 1 });
-    profile({ onPress: () => 2 });
-    profile({ onPress: () => 3 });
-    expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  it('should not inspect class instances', () => {
-    const profile = setup();
-    for (let i = 0; i < 3; i++) {
-      profile({ date: new Date(0) });
-    }
-    expect(console.warn).not.toHaveBeenCalled();
-  });
-
-  it('should terminate on cyclic structures', () => {
-    const profile = setup();
-    const makeCyclic = () => {
-      const o: any = {};
-      o.self = o;
-      return o;
-    };
-    expect(() => {
-      for (let i = 0; i < 3; i++) {
-        profile({ cyclic: makeCyclic() });
-      }
-    }).not.toThrow();
-  });
-
-  it('should list several recreated props in one warning', () => {
-    const profile = setup();
-    for (let i = 0; i < 3; i++) {
-      profile({ a: {}, b: [], c: () => null });
-    }
+    profile({ a: {}, b: [], c: () => null });
+    now += 1;
+    profile({ a: {}, b: [], c: () => null });
     expect(console.warn).toHaveBeenCalledTimes(1);
     const message = (console.warn as jest.Mock).mock.calls[0][0] as string;
-    expect(message).toContain('new "a", "b" and "c" values');
+    expect(message).toContain('the "a", "b" and "c" props');
   });
 });
 
@@ -116,6 +100,9 @@ describe('RenderHTML re-render warnings', () => {
   const source = { html: '<p>Hello</p>' };
   beforeEach(() => {
     console.warn = jest.fn();
+  });
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   function renderTimes(
@@ -137,6 +124,7 @@ describe('RenderHTML re-render warnings', () => {
   }
 
   it('should not warn on mount in StrictMode, even with inline props', () => {
+    jest.spyOn(performance, 'now').mockImplementation(() => 1000);
     renderTimes(
       () => ({ renderers: {}, renderersProps: {}, tagsStyles: {} }),
       1
@@ -144,8 +132,9 @@ describe('RenderHTML re-render warnings', () => {
     expect(getRerenderWarnings()).toEqual([]);
   });
 
-  it('should warn about inline props on repeated re-renders', () => {
-    renderTimes(() => ({ tagsStyles: { p: { color: 'red' } } }), 4);
+  it('should warn about props recreated on fast re-renders', () => {
+    jest.spyOn(performance, 'now').mockImplementation(() => 1000);
+    renderTimes(() => ({ tagsStyles: { p: { color: 'red' } } }), 3);
     const warnings = getRerenderWarnings();
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toContain('"tagsStyles"');
@@ -156,11 +145,6 @@ describe('RenderHTML re-render warnings', () => {
     const tagsStyles = { p: { color: 'red' } };
     const renderersProps = { a: { onPress() {} } };
     renderTimes(() => ({ tagsStyles, renderersProps }), 4);
-    expect(getRerenderWarnings()).toEqual([]);
-  });
-
-  it('should not warn when props genuinely change on re-renders', () => {
-    renderTimes((i) => ({ baseStyle: { fontSize: 10 + i } }), 4);
     expect(getRerenderWarnings()).toEqual([]);
   });
 });

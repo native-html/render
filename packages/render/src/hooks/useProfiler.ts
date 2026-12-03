@@ -1,104 +1,59 @@
 import { useCallback, useRef } from 'react';
 
+declare const performance: { now: () => number };
+
 export type ProfiledValues = object;
 
 export type Profile = (values: ProfiledValues) => void;
 
 const useProfiler: (config: { name?: string }) => Profile =
-  typeof __DEV__ === 'boolean' && __DEV__
+  typeof __DEV__ === 'boolean' && __DEV__ && typeof performance === 'object'
     ? (function () {
         /**
-         * Number of consecutive updates in which a prop must be recreated with
-         * identical content before warning. Requiring more than one avoids flagging
-         * a single coincidental recreation (or a StrictMode replay on mount).
+         * A prop changing again within this delay (in milliseconds) is
+         * considered a fast update.
          */
-        const RECREATIONS_BEFORE_WARNING = 2;
-
-        /**
-         * Maximum nesting depth explored when comparing values. Deeper structures are
-         * compared by reference, which keeps the check cheap and safe with cycles.
-         */
-        const MAX_DEPTH = 6;
-
-        /**
-         * Structural equality where functions are considered equal when their source
-         * is identical, which is what happens when the same inline function is
-         * recreated on each render.
-         */
-        function hasSameContent(a: unknown, b: unknown, depth = 0): boolean {
-          if (Object.is(a, b)) {
-            return true;
-          }
-          if (typeof a === 'function' && typeof b === 'function') {
-            return a.toString() === b.toString();
-          }
-          if (
-            depth >= MAX_DEPTH ||
-            typeof a !== 'object' ||
-            typeof b !== 'object' ||
-            a === null ||
-            b === null ||
-            Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)
-          ) {
-            return false;
-          }
-          const proto = Object.getPrototypeOf(a);
-          if (proto !== Object.prototype && proto !== Array.prototype) {
-            // Class instances (Date, RegExp, Map...) are not inspected.
-            return false;
-          }
-          const keysA = Object.keys(a as object);
-          const keysB = Object.keys(b as object);
-          if (keysA.length !== keysB.length) {
-            return false;
-          }
-          return keysA.every(
-            (key) =>
-              Object.prototype.hasOwnProperty.call(b, key) &&
-              hasSameContent(
-                (a as Record<string, unknown>)[key],
-                (b as Record<string, unknown>)[key],
-                depth + 1
-              )
-          );
-        }
+        const FAST_UPDATE_THRESHOLD_MS = 60;
 
         function formatPropNames(names: string[]) {
           const quoted = names.map((n) => `"${n}"`);
           if (quoted.length === 1) {
-            return `a new ${quoted[0]} value`;
+            return `the ${quoted[0]} prop`;
           }
-          return `new ${quoted.slice(0, -1).join(', ')} and ${
+          return `the ${quoted.slice(0, -1).join(', ')} and ${
             quoted[quoted.length - 1]
-          } values`;
+          } props`;
         }
 
         function getRerenderWarning({
           componentName,
+          elapsed,
           props
         }: {
           componentName: string;
+          elapsed: number;
           props: string[];
         }) {
           return (
-            `You seem to pass ${formatPropNames(
-              props
-            )} with identical content to the "${componentName}" component ` +
-            'on every render, causing costly tree re-renders. ' +
-            'This usually happens when an object, array or function is created inline during render. ' +
-            'Declare it outside of your component, or memoize it with useMemo or useCallback. ' +
+            `You seem to update ${formatPropNames(props)} of the "${componentName}" component ` +
+            `in short periods of time (last update was ${elapsed.toFixed(
+              2
+            )}ms ago), causing costly tree re-renders. ` +
+            'If the value is created inline during render, declare it outside of your component ' +
+            'or memoize it with useMemo or useCallback. ' +
+            'If it genuinely changes this often, consider restructuring so that it changes less frequently. ' +
             'See https://stackoverflow.com/q/68966120/2779871'
           );
         }
 
         return function useDevProfiler({ name }: { name?: string }) {
           const state = useRef<{
+            lastChange: Record<string, number>;
             previous: Record<string, unknown> | null;
-            recreations: Record<string, number>;
             warned: Set<string>;
           }>({
+            lastChange: {},
             previous: null,
-            recreations: {},
             warned: new Set()
           });
           return useCallback<Profile>(
@@ -106,35 +61,37 @@ const useProfiler: (config: { name?: string }) => Profile =
               const s = state.current;
               const previous = s.previous;
               const current = values as Record<string, unknown>;
+              const now = performance.now();
               s.previous = current;
-              if (previous === null) {
-                return;
-              }
-              const toWarn: string[] = [];
+              const fast: string[] = [];
+              let elapsed = Infinity;
               for (const key of Object.keys(current)) {
+                if (previous === null) {
+                  // First computation (mount).
+                  s.lastChange[key] = now;
+                  continue;
+                }
                 if (Object.is(current[key], previous[key])) {
-                  // Unchanged (or a StrictMode replay); keep the streak as is.
+                  // Unchanged, e.g. StrictMode replaying a memo.
                   continue;
                 }
-                if (!hasSameContent(current[key], previous[key])) {
-                  // A genuine change of value.
-                  s.recreations[key] = 0;
-                  continue;
-                }
-                s.recreations[key] = (s.recreations[key] || 0) + 1;
+                const sinceLastChange = now - (s.lastChange[key] ?? -Infinity);
+                s.lastChange[key] = now;
                 if (
-                  s.recreations[key] >= RECREATIONS_BEFORE_WARNING &&
+                  sinceLastChange < FAST_UPDATE_THRESHOLD_MS &&
                   !s.warned.has(key)
                 ) {
                   s.warned.add(key);
-                  toWarn.push(key);
+                  fast.push(key);
+                  elapsed = Math.min(elapsed, sinceLastChange);
                 }
               }
-              if (toWarn.length) {
+              if (fast.length) {
                 console.warn(
                   getRerenderWarning({
                     componentName: name || 'RenderHTML',
-                    props: toWarn
+                    elapsed,
+                    props: fast
                   })
                 );
               }
