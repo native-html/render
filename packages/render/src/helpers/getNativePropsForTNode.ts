@@ -1,7 +1,10 @@
 import { TBlock, TPhrasing, TText } from '@native-html/transient-render-engine';
 import React from 'react';
 import { TextProps, ViewProps } from 'react-native';
-import { TDefaultRendererProps } from '../shared-types';
+import {
+  RenderHTMLAmbiantSharedProps,
+  TDefaultRendererProps
+} from '../shared-types';
 
 const empty: any = {};
 
@@ -33,7 +36,9 @@ const empty: any = {};
 export default function getNativePropsForTNode<
   T extends TPhrasing | TText | TBlock
 >(
-  props: TDefaultRendererProps<T>
+  props: TDefaultRendererProps<T> & {
+    sharedProps?: Pick<RenderHTMLAmbiantSharedProps, 'enableTagNameAsTestID'>;
+  }
 ): T extends TBlock ? ViewProps & { onPress?: () => void } : TextProps {
   const {
     tnode,
@@ -45,8 +50,11 @@ export default function getNativePropsForTNode<
     propsForChildren,
     viewProps,
     textProps,
-    TNodeChildrenRenderer
+    TNodeChildrenRenderer,
+    sharedProps
   } = props;
+  const fallbackTestID =
+    sharedProps?.enableTagNameAsTestID === false ? undefined : tnode.tagName;
   const children =
     overridenChildren ||
     (tnode.type === 'text'
@@ -70,7 +78,7 @@ export default function getNativePropsForTNode<
     children,
     onPress: syntheticOnPress,
     style: [style, passedNativeProps?.style, switchProp.style],
-    testID: switchProp.testID || tnode.tagName || undefined
+    testID: switchProp.testID || fallbackTestID || undefined
   };
   return nativeProps as any;
 }

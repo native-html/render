@@ -893,6 +893,45 @@ describe('RenderHTML', () => {
       expect(queryByText('\n', { normalizer: (s) => s })).toBeNull();
     });
   });
+  describe('regarding enableTagNameAsTestID', () => {
+    const html = '<div><p>Para <span>span</span></p><ul><li>One</li></ul></div>';
+    it('should use tag names as testID by default', () => {
+      const { getByTestId } = render(
+        <RenderHTML source={{ html }} debug={false} contentWidth={100} />
+      );
+      expect(getByTestId('div')).toBeTruthy();
+      expect(getByTestId('span')).toBeTruthy();
+    });
+    it('should not use tag names as testID when disabled', () => {
+      const { queryByTestId } = render(
+        <RenderHTML
+          source={{ html }}
+          debug={false}
+          contentWidth={100}
+          enableTagNameAsTestID={false}
+        />
+      );
+      ['html', 'body', 'div', 'p', 'span', 'ul', 'li'].forEach((tagName) => {
+        expect(queryByTestId(tagName)).toBeNull();
+      });
+    });
+    it('should keep a testID provided through viewProps when disabled', () => {
+      const DivRenderer: CustomBlockRenderer = ({
+        TDefaultRenderer,
+        ...props
+      }) => <TDefaultRenderer {...props} viewProps={{ testID: 'custom' }} />;
+      const { getByTestId } = render(
+        <RenderHTML
+          source={{ html: '<div>test</div>' }}
+          renderers={{ div: DivRenderer }}
+          debug={false}
+          contentWidth={100}
+          enableTagNameAsTestID={false}
+        />
+      );
+      expect(getByTestId('custom')).toBeTruthy();
+    });
+  });
   describe('regarding key generation in renderChildren', () => {
     it('should generate unique keys for sibling elements with the same tag name', () => {
       const capturedKeys: string[] = [];
