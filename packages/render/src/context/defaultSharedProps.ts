@@ -23,6 +23,7 @@ const defaultSharedProps: RenderHTMLAmbiantSharedProps = {
   enableExperimentalBRCollapsing: false,
   enableExperimentalGhostLinesPrevention: false,
   enableExperimentalMarginCollapsing: false,
+  enableTagNameAsTestID: true,
   computeEmbeddedMaxWidth: (contentWidth) => contentWidth,
   WebView: WebViewPlaceholder,
   defaultWebViewProps: {},
