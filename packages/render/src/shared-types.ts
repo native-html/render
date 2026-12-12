@@ -473,6 +473,21 @@ export interface RenderHTMLSharedProps {
   enableExperimentalMarginCollapsing?: boolean;
 
   /**
+   * Use the tag name of an element (`div`, `p`, `li`...) as its `testID` when
+   * none is provided, which is handy to find elements in tests.
+   *
+   * @remarks On the New Architecture, a non-empty `testID` keeps React Native
+   * from flattening a view, so every element stays a native view of its own,
+   * even when it draws nothing and only groups its children. Set this to
+   * `false` to let React Native flatten those views, for example in long
+   * documents. A `testID` provided through `viewProps` or `textProps` is
+   * applied either way.
+   *
+   * @defaultValue true
+   */
+  enableTagNameAsTestID?: boolean;
+
+  /**
    * Color used for pressable items, either for the ripple effect (Android), or
    * highlight (other platforms).
    *
