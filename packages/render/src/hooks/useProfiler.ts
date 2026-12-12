@@ -11,32 +11,40 @@ const useProfiler: (config: { name?: string }) => Profile =
     ? (function () {
         /**
          * A prop changing again within this delay (in milliseconds) is
-         * considered a fast update.
+         * considered as updating too frequently.
          */
         const FAST_UPDATE_THRESHOLD_MS = 60;
 
-        function formatPropNames(names: string[]) {
-          const quoted = names.map((n) => `"${n}"`);
-          if (quoted.length === 1) {
-            return `the ${quoted[0]} prop`;
+        interface ProfiledPropState {
+          hasWarned: boolean;
+          lastChangedAt: number;
+          lastValue: unknown;
+        }
+
+        function formatPropNames(propNames: string[]) {
+          const quotedNames = propNames.map((propName) => `"${propName}"`);
+          if (quotedNames.length === 1) {
+            return `the ${quotedNames[0]} prop`;
           }
-          return `the ${quoted.slice(0, -1).join(', ')} and ${
-            quoted[quoted.length - 1]
+          return `the ${quotedNames.slice(0, -1).join(', ')} and ${
+            quotedNames[quotedNames.length - 1]
           } props`;
         }
 
         function getRerenderWarning({
           componentName,
-          elapsed,
-          props
+          msSinceLastChange,
+          propNames
         }: {
           componentName: string;
-          elapsed: number;
-          props: string[];
+          msSinceLastChange: number;
+          propNames: string[];
         }) {
           return (
-            `You seem to update ${formatPropNames(props)} of the "${componentName}" component ` +
-            `in short periods of time (last update was ${elapsed.toFixed(
+            `You seem to update ${formatPropNames(
+              propNames
+            )} of the "${componentName}" component ` +
+            `in short periods of time (last update was ${msSinceLastChange.toFixed(
               2
             )}ms ago), causing costly tree re-renders. ` +
             'If the value is created inline during render, declare it outside of your component ' +
@@ -47,51 +55,49 @@ const useProfiler: (config: { name?: string }) => Profile =
         }
 
         return function useDevProfiler({ name }: { name?: string }) {
-          const state = useRef<{
-            lastChange: Record<string, number>;
-            previous: Record<string, unknown> | null;
-            warned: Set<string>;
-          }>({
-            lastChange: {},
-            previous: null,
-            warned: new Set()
-          });
+          const stateRef = useRef(new Map<string, ProfiledPropState>());
           return useCallback<Profile>(
             function profile(values) {
-              const s = state.current;
-              const previous = s.previous;
-              const current = values as Record<string, unknown>;
+              const propStates = stateRef.current;
               const now = performance.now();
-              s.previous = current;
-              const fast: string[] = [];
-              let elapsed = Infinity;
-              for (const key of Object.keys(current)) {
-                if (previous === null) {
-                  // First computation (mount).
-                  s.lastChange[key] = now;
+              const propsUpdatingTooFrequently: string[] = [];
+              let shortestMsSinceLastChange = Infinity;
+              for (const [propName, value] of Object.entries(values)) {
+                const propState = propStates.get(propName);
+                if (!propState) {
+                  // First time this prop is profiled (mount).
+                  propStates.set(propName, {
+                    hasWarned: false,
+                    lastChangedAt: now,
+                    lastValue: value
+                  });
                   continue;
                 }
-                if (Object.is(current[key], previous[key])) {
+                if (Object.is(value, propState.lastValue)) {
                   // Unchanged, e.g. StrictMode replaying a memo.
                   continue;
                 }
-                const sinceLastChange = now - (s.lastChange[key] ?? -Infinity);
-                s.lastChange[key] = now;
+                const msSinceLastChange = now - propState.lastChangedAt;
+                propState.lastChangedAt = now;
+                propState.lastValue = value;
                 if (
-                  sinceLastChange < FAST_UPDATE_THRESHOLD_MS &&
-                  !s.warned.has(key)
+                  msSinceLastChange < FAST_UPDATE_THRESHOLD_MS &&
+                  !propState.hasWarned
                 ) {
-                  s.warned.add(key);
-                  fast.push(key);
-                  elapsed = Math.min(elapsed, sinceLastChange);
+                  propState.hasWarned = true;
+                  propsUpdatingTooFrequently.push(propName);
+                  shortestMsSinceLastChange = Math.min(
+                    shortestMsSinceLastChange,
+                    msSinceLastChange
+                  );
                 }
               }
-              if (fast.length) {
+              if (propsUpdatingTooFrequently.length) {
                 console.warn(
                   getRerenderWarning({
                     componentName: name || 'RenderHTML',
-                    elapsed,
-                    props: fast
+                    msSinceLastChange: shortestMsSinceLastChange,
+                    propNames: propsUpdatingTooFrequently
                   })
                 );
               }
