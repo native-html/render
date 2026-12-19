@@ -11,8 +11,12 @@ const WHITESPACE_SEPARATOR_REGEX = /(\s+)/;
 /**
  * A font size with a unit, optionally followed by a line height, such as
  * `12px` or `12px/1.5`.
+ *
+ * @remarks The fraction is optional as a whole: in `\d+\.?\d*`, both
+ * quantifiers could match the same digits, which makes failing matches
+ * quadratic.
  */
-const FONT_SIZE_REGEX = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[a-z]+|%)(?:\/\S*)?$/i;
+const FONT_SIZE_REGEX = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[a-z]+|%)(?:\/\S*)?$/i;
 
 export class ShortFontCSSValidator<
   C extends CSSPropertyModel
