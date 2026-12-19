@@ -28,22 +28,18 @@ export class CSSInlineParseRun extends CSSParseRun {
     return inlineCSS
       .split(';')
       .map((prop) => prop.split(':'))
-      .reduce<CSSRawPropertiesList>((acc, prop) => {
-        if (prop.length === 2) {
-          // The `!important` flag is stripped and ignored. Between style
-          // sources, this makes no difference: inline styles are merged last,
-          // and tagsStyles, classesStyles and idsStyles are JS objects which
-          // can't carry the flag. Within one style attribute however,
-          // declarations are applied in order, so a later declaration
-          // overrides an earlier important one, unlike in browsers:
-          // `color: red !important; color: blue` gives blue.
-          return [
-            ...acc,
-            [prop[0].trim(), prop[1].replace(IMPORTANT_FLAG_REGEX, '').trim()]
-          ];
-        }
-        return acc;
-      }, []);
+      .filter((prop) => prop.length === 2)
+      .map(([name, value]) => [
+        name.trim(),
+        // The `!important` flag is stripped and ignored. Between style
+        // sources, this makes no difference: inline styles are merged last,
+        // and tagsStyles, classesStyles and idsStyles are JS objects which
+        // can't carry the flag. Within one style attribute however,
+        // declarations are applied in order, so a later declaration
+        // overrides an earlier important one, unlike in browsers:
+        // `color: red !important; color: blue` gives blue.
+        value.replace(IMPORTANT_FLAG_REGEX, '').trim()
+      ]);
   }
 
   /**
