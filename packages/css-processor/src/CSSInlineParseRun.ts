@@ -10,7 +10,9 @@ import { LongCSSPropertyValidator } from './validators/LongCSSPropertyValidator'
 
 type CSSRawPropertiesList = [string, any][];
 
-const IMPORTANT_FLAG_REGEX = /\s*!\s*important\s*$/i;
+// Whitespace before the flag is left to the trim which follows: a leading
+// `\s*` would make the search quadratic on long runs of whitespace.
+const IMPORTANT_FLAG_REGEX = /!\s*important\s*$/i;
 
 export class CSSInlineParseRun extends CSSParseRun {
   private rules: CSSRawPropertiesList;
