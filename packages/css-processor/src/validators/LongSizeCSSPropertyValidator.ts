@@ -3,8 +3,10 @@ import { lowercaseCSSValue } from '../helpers';
 import { LongCSSPropertyValidator } from './LongCSSPropertyValidator';
 import { CSSPropertyModel } from './types';
 
+// The fraction is optional as a whole: in `\d+\.?\d*`, both quantifiers
+// could match the same digits, which makes failing matches quadratic.
 const LENGTH_REGEX =
-  /^([+-]?(?:\d+\.?\d*|\.\d+))\s*(cm|mm|in|px|pt|pc|em|ex|ch|rem|vw|vh|vmin|vmax|%)$/;
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(cm|mm|in|px|pt|pc|em|ex|ch|rem|vw|vh|vmin|vmax|%)$/;
 
 const UNITLESS_ZERO_REGEX = /^[+-]?0$/;
 
