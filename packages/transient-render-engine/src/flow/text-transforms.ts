@@ -1,7 +1,8 @@
 // TODO, when React Native supports unicode regexes,
 // we should use `p{Zs}` instead of [ \t] to comply
 // with the CSS3 Text Module standard. https://www.w3.org/TR/css-text-3/#spaces
-const COLLAPSIBLE_AROUND_SEGMENT_BREAK_REGEX = /[ \t]*[\r\n\f]+[ \t]*/g;
+const COLLAPSIBLE_AROUND_SEGMENT_BREAK_REGEX =
+  /[ \t]*([\r\n\f]+)[ \t]*|[ \t]+/g;
 const CONSECUTIVE_SEGMENT_BREAKS_REGEX = /[\r\n\f]+/g;
 const ZERO_WIDTH_SPACES_AROUND_SEGMENT_BREAKS_REGEX =
   /(\u200b\n\u200b?|\u200b?\n\u200b)/g;
@@ -13,7 +14,15 @@ const SUBSEQUENT_WHITESPACE_REGEX = /[ \t]+/g;
 // Implementation of
 // https://www.w3.org/TR/2020/WD-css-text-3-20201119/#white-space-phase-1
 export function removeCollapsibleAroundSegmentBreak(data: string): string {
-  return data.replace(COLLAPSIBLE_AROUND_SEGMENT_BREAK_REGEX, '\n');
+  // Runs of spaces and tabs with no segment break are matched too, and kept
+  // as they are. Otherwise, when a long run isn't followed by a segment
+  // break, the search would retry from each of its positions, which takes
+  // quadratic time.
+  return data.replace(
+    COLLAPSIBLE_AROUND_SEGMENT_BREAK_REGEX,
+    (match, segmentBreaks: string | undefined) =>
+      segmentBreaks === undefined ? match : '\n'
+  );
 }
 
 // Implementation of

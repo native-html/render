@@ -41,6 +41,26 @@ describe('removeCollapsibleAroundSegmentBreak function', () => {
       removeCollapsibleAroundSegmentBreak('This is\u200b\n\u200bGreat')
     ).toEqual('This is\u200b\n\u200bGreat');
   });
+  it('should keep spaces and tabs which are not around segment breaks', () => {
+    expect(removeCollapsibleAroundSegmentBreak(' This  is \t Great ')).toEqual(
+      ' This  is \t Great '
+    );
+  });
+  it('should remove spaces and tabs between segment breaks', () => {
+    expect(removeCollapsibleAroundSegmentBreak('This is\n  \n  Great')).toEqual(
+      'This is\n\nGreat'
+    );
+    expect(
+      removeCollapsibleAroundSegmentBreak('This is\n \t\r\nGreat')
+    ).toEqual('This is\n\nGreat');
+  });
+  it('should process a long run of spaces and tabs in linear time', () => {
+    // Takes a few milliseconds in linear time, and seconds in quadratic time.
+    const data = '\t'.repeat(1e5) + 'Great\n';
+    const start = Date.now();
+    expect(removeCollapsibleAroundSegmentBreak(data)).toEqual(data);
+    expect(Date.now() - start).toBeLessThan(500);
+  });
 });
 
 describe('removeConsecutiveSegmentBreaks function', () => {
