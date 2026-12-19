@@ -3470,6 +3470,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@dual-bundle/import-meta-resolve@npm:^4.2.1":
+  version: 4.2.1
+  resolution: "@dual-bundle/import-meta-resolve@npm:4.2.1"
+  checksum: 10/c93f600fe0af015fdf1d6e58cd2823b8282d02e44eb6207eb5fc17e95f6c76bf67c018b12bd6ea71017b214269b59791dad2f3d560131be2df4e995400063258
+  languageName: node
+  linkType: hard
+
 "@egjs/hammerjs@npm:^2.0.17":
   version: 2.0.17
   resolution: "@egjs/hammerjs@npm:2.0.17"
@@ -5746,6 +5753,13 @@ __metadata:
   version: 0.2.9
   resolution: "@pkgr/core@npm:0.2.9"
   checksum: 10/bb2fb86977d63f836f8f5b09015d74e6af6488f7a411dcd2bfdca79d76b5a681a9112f41c45bdf88a9069f049718efc6f3900d7f1de66a2ec966068308ae517f
+  languageName: node
+  linkType: hard
+
+"@pkgr/core@npm:^0.3.6":
+  version: 0.3.6
+  resolution: "@pkgr/core@npm:0.3.6"
+  checksum: 10/29082aa13d36f13fc41cdc64cb1feb36b630de0d6ebde84e2ff68e3d7a7f1dce4462cca91f76176c46e50bbca6b1e7f1fd9cf907af12d5d70da83bc981ca4ccf
   languageName: node
   linkType: hard
 
@@ -10368,6 +10382,7 @@ __metadata:
     eslint-plugin-react: "npm:^7.37.5"
     eslint-plugin-react-hooks: "npm:^5.2.0"
     eslint-plugin-react-native: "npm:^5.0.0"
+    eslint-plugin-redos: "npm:^4.6.2"
     husky: "npm:^9.1.7"
     jest: "npm:^29.7.0"
     prettier: "npm:^3.6.2"
@@ -12264,6 +12279,17 @@ __metadata:
   peerDependencies:
     eslint: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7
   checksum: 10/ee1bd4e0ec64f29109d5a625bb703d179c82e0159c86c3f1b52fc1209d2994625a137dae303c333fb308a2e38315e44066d5204998177e31974382f9fda25d5c
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-redos@npm:^4.6.2":
+  version: 4.6.2
+  resolution: "eslint-plugin-redos@npm:4.6.2"
+  dependencies:
+    recheck: "npm:4.6.2"
+  peerDependencies:
+    eslint: ">= 3"
+  checksum: 10/5ddbabf5eecbb9b974e2881fdb852a098ebd6279655db2a999e3b3f76b6df5dfa33669ab60d480f4dedc18418c2200ef4afbfcb1bd6335f877a3a99b3b1a9f19
   languageName: node
   linkType: hard
 
@@ -22093,6 +22119,76 @@ __metadata:
   languageName: node
   linkType: hard
 
+"recheck-jar@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-jar@npm:4.6.2"
+  checksum: 10/48e4abcb5131e3438164af392a35055a83e2d149756529c3fb966fe0117aa4000b59842deb1415cb567e114e9612a3b226907d531696718790a953dc34679ad3
+  languageName: node
+  linkType: hard
+
+"recheck-linux-arm64@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-linux-arm64@npm:4.6.2"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"recheck-linux-x64@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-linux-x64@npm:4.6.2"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"recheck-macos-arm64@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-macos-arm64@npm:4.6.2"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"recheck-macos-x64@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-macos-x64@npm:4.6.2"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"recheck-windows-x64@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck-windows-x64@npm:4.6.2"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
+"recheck@npm:4.6.2":
+  version: 4.6.2
+  resolution: "recheck@npm:4.6.2"
+  dependencies:
+    recheck-jar: "npm:4.6.2"
+    recheck-linux-arm64: "npm:4.6.2"
+    recheck-linux-x64: "npm:4.6.2"
+    recheck-macos-arm64: "npm:4.6.2"
+    recheck-macos-x64: "npm:4.6.2"
+    recheck-windows-x64: "npm:4.6.2"
+    synckit: "npm:0.12.3"
+  dependenciesMeta:
+    recheck-jar:
+      optional: true
+    recheck-linux-arm64:
+      optional: true
+    recheck-linux-x64:
+      optional: true
+    recheck-macos-arm64:
+      optional: true
+    recheck-macos-x64:
+      optional: true
+    recheck-windows-x64:
+      optional: true
+  checksum: 10/8e69b2fcb9d0982272fa4b4d34122e0214c7153efe3dd1d0ddae466c6d6fdb29646bac4081635e7f1e3adc4724a2e4cf651b90f6aa2532af744fa35d860e2e7e
+  languageName: node
+  linkType: hard
+
 "recma-build-jsx@npm:^1.0.0":
   version: 1.0.0
   resolution: "recma-build-jsx@npm:1.0.0"
@@ -24086,6 +24182,16 @@ __metadata:
   version: 3.2.4
   resolution: "symbol-tree@npm:3.2.4"
   checksum: 10/c09a00aadf279d47d0c5c46ca3b6b2fbaeb45f0a184976d599637d412d3a70bbdc043ff33effe1206dea0e36e0ad226cb957112e7ce9a4bf2daedf7fa4f85c53
+  languageName: node
+  linkType: hard
+
+"synckit@npm:0.12.3":
+  version: 0.12.3
+  resolution: "synckit@npm:0.12.3"
+  dependencies:
+    "@dual-bundle/import-meta-resolve": "npm:^4.2.1"
+    "@pkgr/core": "npm:^0.3.6"
+  checksum: 10/0421a933e0dee17ab6c39520401343cda97c4bb1630a3bb6850fddc0a8339510fa647c58ba0049bfe2177b215b01b1f52441356e4a76643c24beadc2f4564ad9
   languageName: node
   linkType: hard
 
