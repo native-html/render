@@ -1,4 +1,4 @@
-import { parseDOM } from 'htmlparser2';
+import { parseDocument } from 'htmlparser2';
 import HTMLModelRegistry from '../../model/HTMLModelRegistry';
 import { defaultStylesConfig } from '../../styles/defaults';
 import { TStyles } from '../../styles/TStyles';
@@ -34,7 +34,7 @@ export function translateTreeTest(
   source: string,
   params?: Partial<DataFlowParams>
 ): TNodeImpl {
-  const documentTree = parseDOM(source);
+  const documentTree = parseDocument(source).children;
   const stylesMerger = params?.modelRegistry
     ? new TStylesMerger(
         { ...defaultStylesConfig, enableUserAgentStyles: true },

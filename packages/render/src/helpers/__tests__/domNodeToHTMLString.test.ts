@@ -1,8 +1,8 @@
 import domNodeToHTMLString from '../domNodeToHTMLString';
-import { parseDOM } from 'htmlparser2';
+import { parseDocument } from 'htmlparser2';
 
 function parseHTML(html: string) {
-  const root = parseDOM(html);
+  const root = parseDocument(html).children;
   return root[0];
 }
 
