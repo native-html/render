@@ -5138,6 +5138,7 @@ __metadata:
   dependencies:
     "@babel/cli": "npm:^7.28.3"
     "@babel/core": "npm:^7.28.4"
+    "@babel/plugin-transform-export-namespace-from": "npm:^7.27.1"
     "@babel/plugin-transform-react-jsx": "npm:^7.27.1"
     "@babel/preset-react": "npm:^7.27.1"
     "@babel/preset-typescript": "npm:^7.27.1"
