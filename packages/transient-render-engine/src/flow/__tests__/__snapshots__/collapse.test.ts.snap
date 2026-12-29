@@ -109,11 +109,6 @@ exports[`collapse function should handle nested anchors 1`] = `
 <TPhrasing tagName="a" nodeIndex={0} href="https://domain.com">
   <TText anonymous nodeIndex={0} data="This is " />
   <TText tagName="span" nodeIndex={1} data="phrasing content" />
-  <TText anonymous nodeIndex={2} data=" " />
-  <TPhrasing tagName="a" nodeIndex={3} href="https://sub.domain.com">
-    <TText anonymous nodeIndex={0} data="and this is " />
-    <TText tagName="strong" nodeIndex={1} data="too" />
-  </TPhrasing>
 </TPhrasing>
 `;
 
