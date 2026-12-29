@@ -1,5 +1,5 @@
 import { UIRenderHtmlCardProps } from '../../toolkit/toolkit-types';
-import { isTag } from 'domutils';
+import { isDomElement } from '@native-html/render';
 import type { Node, NodeWithChildren } from '@native-html/render';
 
 const html = `
@@ -12,14 +12,17 @@ const html = `
 const ignoreDomNodeSrc = `function ignoreDomNode(node, parent) {
   // remove anchors children of <p> elements
   return (
-    isTag(node) && node.name === 'a' && parent.name === 'p'
+    isDomElement(node) && node.name === 'a' && parent.name === 'p'
   );
 }`;
 
 function ignoreDomNode(node: Node, parent: NodeWithChildren) {
   // remove anchors children of <p> elements
   return (
-    isTag(node) && node.name === 'a' && isTag(parent) && parent.name === 'p'
+    isDomElement(node) &&
+    node.name === 'a' &&
+    isDomElement(parent) &&
+    parent.name === 'p'
   );
 }
 
@@ -34,8 +37,8 @@ const ignoreDomNodeConfig: UIRenderHtmlCardProps = {
   config: {
     importStatements: [
       {
-        package: 'domutils',
-        named: ['isTag']
+        package: '@native-html/render',
+        named: ['isDomElement']
       }
     ],
     fnSrcMap: {
