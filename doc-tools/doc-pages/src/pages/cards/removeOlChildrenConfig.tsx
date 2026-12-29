@@ -1,6 +1,6 @@
 import { UIRenderHtmlCardProps } from '../../toolkit/toolkit-types';
-import { removeElement, isTag } from 'domutils';
-import { Element } from '@native-html/render';
+import { removeElement } from 'domutils';
+import { Element, isDomElement } from '@native-html/render';
 
 const html = `
 <ol>
@@ -18,7 +18,7 @@ function onElement(element: Element) {
     for (const child of element.children) {
       // Children might be text node or comments.
       // We don't want to count these.
-      if (isTag(child) && i < 2) {
+      if (isDomElement(child) && i < 2) {
         removeElement(child);
         i++;
       }
@@ -33,7 +33,7 @@ const onElementSrc = `function onElement(element) {
     for (const child of element.children) {
       // Children might be text node or comments.
       // We don't want to count these.
-      if (isTag(child) && i < 2) {
+      if (isDomElement(child) && i < 2) {
         removeElement(child);
         i++;
       }
@@ -44,7 +44,7 @@ const onElementSrc = `function onElement(element) {
 const removeOlChildrenConfig: UIRenderHtmlCardProps = {
   title: 'DOM Visitor to Remove First Two Children of an Ol tag',
   caption:
-    'Usage of domVisitors.onElement to remove the first two children of ol tags thanks to "removeElement" from domutils. Note that "isTag" from domutils is used to check if the children is a DOM element.',
+    'Usage of domVisitors.onElement to remove the first two children of ol tags thanks to "removeElement" from domutils. Note that "isDomElement" from @native-html/render is used to check if the child is a DOM element.',
   props: {
     source: { html },
     domVisitors: {
@@ -55,7 +55,11 @@ const removeOlChildrenConfig: UIRenderHtmlCardProps = {
     importStatements: [
       {
         package: 'domutils',
-        named: ['removeElement', 'isTag']
+        named: ['removeElement']
+      },
+      {
+        package: '@native-html/render',
+        named: ['isDomElement']
       }
     ],
     fnSrcMap: {
