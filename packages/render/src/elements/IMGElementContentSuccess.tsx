@@ -1,10 +1,5 @@
 import React, { ReactElement, useCallback } from 'react';
-import {
-  Image,
-  ImageErrorEventData,
-  ImageStyle,
-  NativeSyntheticEvent
-} from 'react-native';
+import { Image, ImageErrorEvent, ImageStyle } from 'react-native';
 import { IMGElementStateSuccess } from './img-types';
 
 const defaultImageStyle: ImageStyle = { resizeMode: 'cover' };
@@ -19,8 +14,7 @@ export default function IMGElementContentSuccess({
   onError
 }: IMGElementStateSuccess): ReactElement {
   const onImageError = useCallback(
-    ({ nativeEvent: { error } }: NativeSyntheticEvent<ImageErrorEventData>) =>
-      onError(new Error(error)),
+    ({ nativeEvent: { error } }: ImageErrorEvent) => onError(new Error(error)),
     [onError]
   );
   return (

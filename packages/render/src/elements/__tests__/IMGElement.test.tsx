@@ -1,11 +1,6 @@
 import { WebBlockStyles } from '@native-html/transient-render-engine';
 import React from 'react';
-import {
-  ImageErrorEventData,
-  ImageProps,
-  ImageStyle,
-  NativeSyntheticEvent
-} from 'react-native';
+import { ImageErrorEvent, ImageProps, ImageStyle } from 'react-native';
 import { act, render } from '@testing-library/react-native';
 import IMGElement from '../IMGElement';
 import HTMLImgElement from '../IMGElement';
@@ -33,7 +28,7 @@ describe('IMGElement', () => {
         null,
         {
           nativeEvent: { error: 'error' }
-        } as NativeSyntheticEvent<ImageErrorEventData>
+        } as ImageErrorEvent
       )
     );
     await findByTestId('image-error', {}, { timeout: 50 });

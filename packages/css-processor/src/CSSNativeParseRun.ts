@@ -28,22 +28,7 @@ const nativeDirectionalStyleKeys: Record<NativeDirectionalStyleKeys, 'block'> =
     start: 'block'
   };
 
-/**
- * Flat transform props React Native stopped applying in 0.70. They are
- * reported as unsupported instead of being passed through.
- */
-type DroppedTransformStyleKeys =
-  | 'rotation'
-  | 'scaleX'
-  | 'scaleY'
-  | 'transformMatrix'
-  | 'translateX'
-  | 'translateY';
-
-const extraLongViewStyles: Record<
-  Exclude<ExtraNativeLongViewStyleKeys, DroppedTransformStyleKeys>,
-  'block'
-> = {
+const extraLongViewStyles: Record<ExtraNativeLongViewStyleKeys, 'block'> = {
   elevation: 'block',
   overflow: 'block',
   overlayColor: 'block',

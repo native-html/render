@@ -3,7 +3,10 @@
   "compilerOptions": {
     "outDir": "./lib",
     "target": "ESNext",
+    "module": "CommonJS",
     "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rootDir": "src",
     "jsx": "react"
   },
   "include": ["src/"],

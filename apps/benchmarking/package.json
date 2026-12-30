@@ -13,21 +13,21 @@
     "@jsamr/react-native-li": "^2.3.1",
     "@native-html/render": "workspace:*",
     "css-to-react-native": "^3.2.0",
-    "expo": "^54.0.15",
-    "expo-keep-awake": "~15.0.7",
-    "expo-status-bar": "~3.0.8",
+    "expo": "^58.0.0",
+    "expo-keep-awake": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
     "ramda": "^0.32.0",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "react-native": "0.81.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
     "react-native-render-html-v5": "npm:react-native-render-html@^5.0.0",
-    "react-native-safe-area-context": "^5.6.1",
-    "react-native-web": "^0.21.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4",
     "react-states": "^5.0.0",
     "urijs": "^1.19.11"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.4"
+    "@babel/core": "^7.29.7"
   },
   "private": true,
   "installConfig": {

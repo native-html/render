@@ -17,6 +17,12 @@ const MDXRenderer = Reconciler<
   any,
   any,
   any,
+  any,
+  any,
+  any,
+  any,
+  any,
+  any,
   any
 >({
   appendInitialChild(parentInstance, child) {

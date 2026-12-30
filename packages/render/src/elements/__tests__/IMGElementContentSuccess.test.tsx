@@ -1,9 +1,5 @@
 import React from 'react';
-import {
-  ImageErrorEventData,
-  ImageProps,
-  NativeSyntheticEvent
-} from 'react-native';
+import { ImageErrorEvent, ImageProps } from 'react-native';
 import { render } from '@testing-library/react-native';
 import IMGElementContentSuccess from '../IMGElementContentSuccess';
 import { IMGElementStateSuccess } from '../img-types';
@@ -22,7 +18,7 @@ function renderWithNativeError(nativeError: string) {
   const image = getByTestId('image-success');
   (image.props.onError as Required<ImageProps>['onError']).call(null, {
     nativeEvent: { error: nativeError }
-  } as NativeSyntheticEvent<ImageErrorEventData>);
+  } as ImageErrorEvent);
   return onError;
 }
 

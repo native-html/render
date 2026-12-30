@@ -66,7 +66,7 @@ describe('useIMGElementState', () => {
     });
   });
   it('should support cachedNaturalDimensions prop', async () => {
-    Image.getSizeWithHeaders = jest.fn();
+    jest.spyOn(Image, 'getSizeWithHeaders').mockClear();
     const { result } = renderHook(() =>
       useIMGElementState({
         ...props,

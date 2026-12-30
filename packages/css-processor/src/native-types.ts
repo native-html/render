@@ -38,7 +38,12 @@ export type ExtraNativeShortViewStyleKeys = Extract<
 
 export type NativeUnimplementedStyleKeys = Extract<
   ExtendedNativeViewStyleKeys,
-  'borderCurve' | 'experimental_backgroundImage' | 'objectFit'
+  | 'borderCurve'
+  | 'experimental_backgroundImage'
+  | 'experimental_backgroundPosition'
+  | 'experimental_backgroundRepeat'
+  | 'experimental_backgroundSize'
+  | 'objectFit'
 >;
 
 export type ExtraNativeShortStyle = Pick<
