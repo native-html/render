@@ -29,7 +29,7 @@
     "test:render:lint": "yarn workspace @native-html/render test:lint",
     "test:render:jest": "yarn workspace @native-html/render test:jest",
     "release": "lerna publish",
-    "postinstall": "husky install"
+    "postinstall": "husky"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",
