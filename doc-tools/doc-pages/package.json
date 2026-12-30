@@ -20,11 +20,11 @@
     "@native-html/render": "workspace:^"
   },
   "devDependencies": {
-    "@babel/cli": "^7.28.3",
-    "@babel/core": "^7.28.4",
-    "@babel/plugin-transform-react-jsx": "^7.27.1",
-    "@babel/preset-typescript": "^7.27.1",
-    "@babel/runtime": "^7.28.4",
+    "@babel/cli": "^7.29.20",
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-transform-react-jsx": "^7.29.17",
+    "@babel/preset-typescript": "^7.29.17",
+    "@babel/runtime": "^7.29.20",
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
@@ -32,8 +32,6 @@
     "babel-jest": "^30.5.2",
     "eslint": "^8.57.1",
     "jest": "^30.5.2",
-    "metro-react-native-babel-preset": "^0.77.0",
-    "metro-react-native-babel-transformer": "^0.77.0",
     "react": "19.3.0",
     "react-test-renderer": "19.3.0",
     "typescript": "~6.0.3"

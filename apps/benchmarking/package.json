@@ -27,7 +27,7 @@
     "urijs": "^1.19.11"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.7"
+    "@babel/core": "^7.29.21"
   },
   "private": true,
   "installConfig": {

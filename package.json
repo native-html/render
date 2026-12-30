@@ -32,11 +32,11 @@
     "postinstall": "husky install"
   },
   "devDependencies": {
-    "@babel/core": "^7.28.4",
-    "@babel/plugin-transform-react-jsx": "^7.27.1",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-typescript": "^7.27.1",
-    "@babel/runtime": "^7.28.4",
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-transform-react-jsx": "^7.29.17",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/preset-typescript": "^7.29.17",
+    "@babel/runtime": "^7.29.20",
     "@commitlint/cli": "^20.1.0",
     "@commitlint/config-conventional": "^20.0.0",
     "@lerna-lite/cli": "^4.4.1",
