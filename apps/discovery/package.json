@@ -9,7 +9,7 @@
     "publish": "expo publish",
     "test": "jest --watchAll",
     "test:ts": "tsc --noEmit",
-    "test:lint": "eslint --ext ts,tsx src/"
+    "test:lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\""
   },
   "jest": {
     "preset": "jest-expo"

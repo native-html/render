@@ -119,14 +119,12 @@ export default function CodeBlock({
 
   if (metastring && highlightLinesRangeRegex.test(metastring)) {
     // Tested above
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const highlightLinesRange = metastring.match(highlightLinesRangeRegex)[1];
     highlightLines = rangeParser(highlightLinesRange).filter((n) => n > 0);
   }
 
   let language =
     languageClassName && // Force Prism's language union type to `any` because it does not contain all available languages
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     languageClassName.replace(/language-/, '');
 
   if (!language && prism.defaultLanguage) {

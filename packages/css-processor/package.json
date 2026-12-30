@@ -29,7 +29,7 @@
     "test": "yarn test:jest && yarn test:ts && yarn test:lint",
     "test:jest": "jest src/",
     "test:ts": "tsc --noEmit",
-    "test:lint": "eslint --ext ts,tsx src/",
+    "test:lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\"",
     "build": "bob build",
     "prepack": "yarn run build"
   },
@@ -48,7 +48,7 @@
     "@types/react": "~19.3.0",
     "babel-jest": "^30.5.2",
     "change-case": "^5.4.4",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.5",
     "jest": "^30.5.2",
     "prettier": "^3.6.2",
     "react": "19.3.0",

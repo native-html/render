@@ -15,7 +15,7 @@
     "api-gendoc": "docusaurus api:gen",
     "test": "yarn test:ts && yarn test:lint",
     "test:ts": "tsc --noEmit",
-    "test:lint": "eslint --ext ts,tsx src/"
+    "test:lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\""
   },
   "dependencies": {
     "@doc/constants": "workspace:*",

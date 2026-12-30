@@ -29,7 +29,7 @@
     "test": "yarn test:jest && yarn test:ts && yarn test:lint",
     "test:jest": "jest src/",
     "test:ts": "tsc --noEmit",
-    "test:lint": "eslint --ext ts,tsx src/",
+    "test:lint": "eslint \"src/**/*.{js,jsx,ts,tsx}\"",
     "build": "bob build",
     "prepack": "yarn run build"
   },
@@ -53,7 +53,7 @@
     "@types/ramda": "^0.31.1",
     "babel-jest": "^30.5.2",
     "dom-serializer": "^3.2.0",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.5",
     "jest": "^30.5.2",
     "prettier": "^3.6.2",
     "react": "19.3.0",
