@@ -1,16 +1,28 @@
-import React, { useRef } from 'react';
+import React, { ComponentType, useRef } from 'react';
 import Slider, { SliderProps } from '@react-native-community/slider';
-import { createNativeWrapper } from 'react-native-gesture-handler';
+import {
+  GestureDetector,
+  useNativeGesture
+} from 'react-native-gesture-handler';
 import { AccessibilityProps, Platform, View } from 'react-native';
 import { useNuclearContentWidth } from './nucleons/useContentWidthContext';
 import { useColorRoles } from '../theme/colorSystem';
 
-const GestureSlider = Platform.select({
-  android: createNativeWrapper(Slider, {
+function AndroidGestureSlider(props: SliderProps) {
+  const gesture = useNativeGesture({
     disallowInterruption: true,
     shouldActivateOnStart: true,
     shouldCancelWhenOutside: false
-  }) as unknown as typeof Slider,
+  });
+  return (
+    <GestureDetector gesture={gesture}>
+      <Slider {...props} />
+    </GestureDetector>
+  );
+}
+
+const GestureSlider = Platform.select<ComponentType<SliderProps>>({
+  android: AndroidGestureSlider,
   default: Slider
 });
 

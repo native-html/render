@@ -1,5 +1,4 @@
 import React, { ComponentProps } from 'react';
-import { Falsy } from 'react-native';
 import { Snackbar } from 'react-native-paper';
 import { TextRole } from './nucleons/useTextRoleNucleon';
 import { useColorPrimitives } from '../theme/colorSystem';
@@ -9,7 +8,7 @@ import TextRoleNucleon, {
 
 export interface UISnackbarAtomProps
   extends Omit<ComponentProps<typeof Snackbar>, 'style' | 'children' | 'role'> {
-  children?: string | Falsy;
+  children?: string | false | null;
   textProps?: TextRoleNucleonProps;
   role?: TextRole;
 }
