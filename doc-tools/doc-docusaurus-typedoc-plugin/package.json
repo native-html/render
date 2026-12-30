@@ -4,12 +4,12 @@
   "main": "src/index.js",
   "private": true,
   "dependencies": {
-    "typedoc": "^0.28.14"
+    "typedoc": "^0.28.20"
   },
   "devDependencies": {
-    "@docusaurus/core": "^3.9.2",
-    "@docusaurus/plugin-content-docs": "^3.9.2",
-    "@docusaurus/types": "^3.9.2",
+    "@docusaurus/core": "^3.10.2",
+    "@docusaurus/plugin-content-docs": "^3.10.2",
+    "@docusaurus/types": "^3.10.2",
     "typescript": "~6.0.3"
   }
 }

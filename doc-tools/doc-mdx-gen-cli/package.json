@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@doc/pages": "workspace:*",
-    "commander": "^14.0.1",
+    "commander": "^15.1.0",
     "fbjs": "^3.0.5",
     "html-entities": "^2.6.0",
     "react-reconciler": "^0.34.0"
@@ -24,7 +24,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "~19.3.0",
     "@types/react-reconciler": "^0.34.1",
-    "esbuild": "^0.25.11",
+    "esbuild": "^0.28.2",
     "esbuild-plugin-alias": "^0.2.1",
     "eslint": "^9.39.5",
     "react": "19.3.0",
