@@ -50,7 +50,7 @@
     "@babel/preset-typescript": "^7.29.17",
     "@babel/runtime": "^7.29.20",
     "@types/jest": "^30.0.0",
-    "@types/ramda": "^0.31.1",
+    "@types/ramda": "^0.32.0",
     "babel-jest": "^30.5.2",
     "dom-serializer": "^3.2.0",
     "eslint": "^9.39.5",
