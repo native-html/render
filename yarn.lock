@@ -5818,6 +5818,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@native-html/css-processor@npm:2.0.2":
+  version: 2.0.2
+  resolution: "@native-html/css-processor@npm:2.0.2"
+  dependencies:
+    css-to-react-native: "npm:^3.2.0"
+    csstype: "npm:^3.1.3"
+  peerDependencies:
+    "@types/react": "*"
+  checksum: 10/a6db92dd3f95f6503b2f8fd00fc1ae66dfd83ebf9f34cbc89dec637807c6d8fe1276e87737fb8eb10e1f0d9df08bea0a64a1215a27182adc70d62d4d1b66193b
+  languageName: node
+  linkType: hard
+
 "@native-html/css-processor@workspace:*, @native-html/css-processor@workspace:packages/css-processor":
   version: 0.0.0-use.local
   resolution: "@native-html/css-processor@workspace:packages/css-processor"
@@ -5846,6 +5858,26 @@ __metadata:
     "@types/react": "*"
   languageName: unknown
   linkType: soft
+
+"@native-html/render-previous@npm:@native-html/render@1.0.4":
+  version: 1.0.4
+  resolution: "@native-html/render@npm:1.0.4"
+  dependencies:
+    "@jsamr/counter-style": "npm:^2.0.2"
+    "@jsamr/react-native-li": "npm:^2.3.1"
+    "@native-html/transient-render-engine": "npm:12.0.2"
+    "@types/ramda": "npm:^0.31.1"
+    "@types/urijs": "npm:^1.19.25"
+    prop-types: "npm:^15.8.1"
+    ramda: "npm:^0.32.0"
+    stringify-entities: "npm:^3.1.0"
+    urijs: "npm:^1.19.11"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 10/8f08f4ac6f3e9ef66269a071003bb4fa7ab0911a5950a9d7abebc4ae9090cce55e636f5867af70ef233bdcb381d4492384af9bdb383082cd1f2ade60c06f7110
+  languageName: node
+  linkType: hard
 
 "@native-html/render@workspace:*, @native-html/render@workspace:^, @native-html/render@workspace:packages/render":
   version: 0.0.0-use.local
@@ -5890,6 +5922,23 @@ __metadata:
     react-native: "*"
   languageName: unknown
   linkType: soft
+
+"@native-html/transient-render-engine@npm:12.0.2":
+  version: 12.0.2
+  resolution: "@native-html/transient-render-engine@npm:12.0.2"
+  dependencies:
+    "@native-html/css-processor": "npm:2.0.2"
+    csstype: "npm:^3.1.3"
+    domelementtype: "npm:^2.3.0"
+    domhandler: "npm:^5.0.3"
+    domutils: "npm:^3.2.2"
+    htmlparser2: "npm:^10.0.0"
+    ramda: "npm:^0.32.0"
+  peerDependencies:
+    react-native: "*"
+  checksum: 10/ccae04089b84e78f130d8ad09f087be28e74e7664a3fc17c05658244647a04bb65d506628aa75db4de2af6f46920a02b1bbaae98ebecf2eba354a23a3913fb04
+  languageName: node
+  linkType: hard
 
 "@native-html/transient-render-engine@workspace:*, @native-html/transient-render-engine@workspace:packages/transient-render-engine":
   version: 0.0.0-use.local
@@ -9690,6 +9739,7 @@ __metadata:
     "@jsamr/counter-style": "npm:^2.0.2"
     "@jsamr/react-native-li": "npm:^2.3.1"
     "@native-html/render": "workspace:*"
+    "@native-html/render-previous": "npm:@native-html/render@1.0.4"
     css-to-react-native: "npm:^3.2.0"
     expo: "npm:^58.0.0"
     expo-keep-awake: "npm:~58.0.4"
@@ -9698,7 +9748,6 @@ __metadata:
     react: "npm:19.3.0"
     react-dom: "npm:19.3.0"
     react-native: "npm:0.88.2"
-    react-native-render-html-v5: "npm:react-native-render-html@^5.0.0"
     react-native-safe-area-context: "npm:~5.11.1"
     react-native-web: "npm:^0.21.4"
     react-states: "npm:^5.0.0"
@@ -11863,15 +11912,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"deprecated-prop-type@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "deprecated-prop-type@npm:1.0.0"
-  dependencies:
-    warning: "npm:4.0.1"
-  checksum: 10/818a3217071e9261ddf33207f3d6fd1bacf91e6e6802ac6b7c0323932825888b3d27c119de34ccb15dd9321e280ecc4d1440fbfc9c82af3092af52e9318cdc5b
-  languageName: node
-  linkType: hard
-
 "dequal@npm:^2.0.0, dequal@npm:^2.0.3":
   version: 2.0.3
   resolution: "dequal@npm:2.0.3"
@@ -12188,15 +12228,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domhandler@npm:^3.3.0":
-  version: 3.3.0
-  resolution: "domhandler@npm:3.3.0"
-  dependencies:
-    domelementtype: "npm:^2.0.1"
-  checksum: 10/31baccfeb2354477f90c5f6ab2e3606122228996fb87534750b7ceef3f8eebf8ae9599b02dc551eaaa532c874f964c331b1f76e651643a6048489b73cc68ea7e
-  languageName: node
-  linkType: hard
-
 "domhandler@npm:^4.0.0, domhandler@npm:^4.2.0, domhandler@npm:^4.3.1":
   version: 4.3.1
   resolution: "domhandler@npm:4.3.1"
@@ -12224,7 +12255,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domutils@npm:^2.4.2, domutils@npm:^2.5.2, domutils@npm:^2.8.0":
+"domutils@npm:^2.5.2, domutils@npm:^2.8.0":
   version: 2.8.0
   resolution: "domutils@npm:2.8.0"
   dependencies:
@@ -12235,7 +12266,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"domutils@npm:^3.0.1":
+"domutils@npm:^3.0.1, domutils@npm:^3.2.2":
   version: 3.2.2
   resolution: "domutils@npm:3.2.2"
   dependencies:
@@ -12455,6 +12486,13 @@ __metadata:
   version: 6.0.1
   resolution: "entities@npm:6.0.1"
   checksum: 10/62af1307202884349d2867f0aac5c60d8b57102ea0b0e768b16246099512c28e239254ad772d6834e7e14cb1b6f153fc3d0c031934e3183b086c86d3838d874a
+  languageName: node
+  linkType: hard
+
+"entities@npm:^7.0.1":
+  version: 7.0.1
+  resolution: "entities@npm:7.0.1"
+  checksum: 10/3c0c58d869c45148463e96d21dee2d1b801bd3fe4cf47aa470cd26dfe81d59e9e0a9be92ae083fa02fa441283c883a471486e94538dcfb8544428aa80a55271b
   languageName: node
   linkType: hard
 
@@ -15200,15 +15238,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"htmlparser2@npm:5.0.1":
-  version: 5.0.1
-  resolution: "htmlparser2@npm:5.0.1"
+"htmlparser2@npm:^10.0.0":
+  version: 10.1.0
+  resolution: "htmlparser2@npm:10.1.0"
   dependencies:
-    domelementtype: "npm:^2.0.1"
-    domhandler: "npm:^3.3.0"
-    domutils: "npm:^2.4.2"
-    entities: "npm:^2.0.0"
-  checksum: 10/789904b9a9f3d2f2d6b63e32aeb8b4cc03d6f5f751c5db86fbdf32c83570f5a5fc827fe664701ec4c5f940c49cf73ceffc93658ce116225f949e29a67dcc8629
+    domelementtype: "npm:^2.3.0"
+    domhandler: "npm:^5.0.3"
+    domutils: "npm:^3.2.2"
+    entities: "npm:^7.0.1"
+  checksum: 10/660fb094a53fb77a3c771db969778b58af0e8a572a1bdc8e5952a4241e4b04e0a6063b16f6422e22c821441081c8de339e3f06ddda362ac2a42c8767d5e5ad53
   languageName: node
   linkType: hard
 
@@ -22491,21 +22529,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-native-render-html-v5@npm:react-native-render-html@^5.0.0":
-  version: 5.1.1
-  resolution: "react-native-render-html@npm:5.1.1"
-  dependencies:
-    deprecated-prop-type: "npm:^1.0.0"
-    htmlparser2: "npm:5.0.1"
-    prop-types: "npm:^15.7.2"
-    stringify-entities: "npm:^3.1.0"
-  peerDependencies:
-    react: "*"
-    react-native: "*"
-  checksum: 10/76ad54db2e091c7a15e111c8971174c82104756f8a44eda7f52c80261c27fc7197462796e7d118af56c52ff6a2a931fffd393c2f0ac51c10bf481dacc9b9541b
-  languageName: node
-  linkType: hard
-
 "react-native-safe-area-context@npm:~5.11.1":
   version: 5.11.1
   resolution: "react-native-safe-area-context@npm:5.11.1"
@@ -25998,15 +26021,6 @@ __metadata:
   version: 0.1.1
   resolution: "warn-once@npm:0.1.1"
   checksum: 10/e6a5a1f5a8dba7744399743d3cfb571db4c3947897875d4962a7c5b1bf2195ab4518c838cb4cea652e71729f21bba2e98dc75686f5fccde0fabbd894e2ed0c0d
-  languageName: node
-  linkType: hard
-
-"warning@npm:4.0.1":
-  version: 4.0.1
-  resolution: "warning@npm:4.0.1"
-  dependencies:
-    loose-envify: "npm:^1.0.0"
-  checksum: 10/3e2d47c2cdea85488f9d71bb82bb4cc237b46b36a8778badacd0918ce6ec18500c9dda6b0c011a0f02e84c7a2457b19b541689658b285b302b8891e5b16f8a1a
   languageName: node
   linkType: hard
 

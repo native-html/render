@@ -1,17 +1,17 @@
-import ProfileV5 from './profiles/ProfileV5';
-import ProfileV6Source from './profiles/ProfileV6Source';
+import ProfilePrevious from './profiles/ProfilePrevious';
+import ProfileCurrent from './profiles/ProfileCurrent';
 
 const profiles = [
   {
-    name: 'V5',
-    component: ProfileV5,
+    name: 'Previous (1.0.4)',
+    component: ProfilePrevious,
     props: {
-      ignoredTags: ['svg', 'button', 'input', 'form', 'img', 'ol', 'table']
+      ignoredDomTags: ['svg', 'button', 'input', 'form', 'img', 'ol', 'table']
     }
   },
   {
-    name: 'V6',
-    component: ProfileV6Source,
+    name: 'Current',
+    component: ProfileCurrent,
     props: {
       ignoredDomTags: ['svg', 'button', 'input', 'form', 'img', 'ol', 'table']
     }
