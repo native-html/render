@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`RenderHTML regarding customHTMLElementsModels prop should support changing block content model to mixed 1`] = `
 "<TDocument tagName="html">

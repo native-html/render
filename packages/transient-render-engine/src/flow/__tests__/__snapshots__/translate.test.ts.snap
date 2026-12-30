@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`translateNode function should comply with RFC002 example (translating) 1`] = `
 <TPhrasing tagName="a" nodeIndex={0} href="https://domain.com">
