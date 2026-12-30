@@ -417,6 +417,25 @@ describe('CSSProcessor', () => {
       ).toEqual(new CSSProcessedProps());
       expect(console.warn).toHaveBeenCalled();
     });
+    it('should ignore the flat transform properties React Native no longer applies', () => {
+      const keys = [
+        'rotation',
+        'scaleX',
+        'scaleY',
+        'transformMatrix',
+        'translateX',
+        'translateY'
+      ];
+      for (const key of keys) {
+        console.warn = jest.fn();
+        expect(processor.compileStyleDeclaration({ [key]: 1 } as any)).toEqual(
+          new CSSProcessedProps()
+        );
+        expect(console.warn).toHaveBeenCalledWith(
+          `Native style property "${key}" is not supported and has been ignored.`
+        );
+      }
+    });
   });
   describe('compileInlineCSS method', () => {
     it('should ignore malformed strings', () => {
