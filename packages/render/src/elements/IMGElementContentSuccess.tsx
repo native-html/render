@@ -20,7 +20,7 @@ export default function IMGElementContentSuccess({
 }: IMGElementStateSuccess): ReactElement {
   const onImageError = useCallback(
     ({ nativeEvent: { error } }: NativeSyntheticEvent<ImageErrorEventData>) =>
-      onError(error),
+      onError(new Error(error)),
     [onError]
   );
   return (

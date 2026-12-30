@@ -32,7 +32,7 @@ describe('IMGElement', () => {
       (imageSuccess.props.onError as Required<ImageProps>['onError']).call(
         null,
         {
-          nativeEvent: { error: new Error() }
+          nativeEvent: { error: 'error' }
         } as NativeSyntheticEvent<ImageErrorEventData>
       )
     );
