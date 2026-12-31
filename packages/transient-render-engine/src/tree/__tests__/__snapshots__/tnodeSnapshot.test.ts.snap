@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`tnodeToString should cut data strings over 24 characters with ellipsis 1`] = `"<TText tagName="span" nodeIndex={0} data="This very long string should be truncated and end with an ellipsis." />"`;
 

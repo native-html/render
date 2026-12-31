@@ -1,14 +1,14 @@
-import stringifyEntities from 'stringify-entities';
 import {
   Node,
   isDomText,
   isDomElement
 } from '@native-html/transient-render-engine';
+import encodeEntities from './encodeEntities';
 
 function renderOpeningTag(tag: string, attributes: Record<string, string>) {
   const strAttributes: string[] = [];
   Object.keys(attributes).forEach((key) => {
-    strAttributes.push(`${key}="${stringifyEntities(`${attributes[key]}`)}"`);
+    strAttributes.push(`${key}="${encodeEntities(`${attributes[key]}`)}"`);
   });
   return `<${tag}${strAttributes.length ? ' ' : ''}${strAttributes.join(' ')}>`;
 }
@@ -36,7 +36,7 @@ export default function domNodeToHTMLString(
       root.tagName
     }>`;
   } else if (isDomText(root)) {
-    const text = stringifyEntities(root.data);
+    const text = encodeEntities(root.data);
     html = text;
   }
   typeof reporter === 'function' && reporter(root, depth, html);

@@ -33,17 +33,11 @@ const extraLongViewStyles: Record<ExtraNativeLongViewStyleKeys, 'block'> = {
   overflow: 'block',
   overlayColor: 'block',
   resizeMode: 'block',
-  rotation: 'block',
-  scaleX: 'block',
-  scaleY: 'block',
   shadowColor: 'block',
   shadowOffset: 'block',
   shadowOpacity: 'block',
   shadowRadius: 'block',
-  tintColor: 'block',
-  transformMatrix: 'block',
-  translateX: 'block',
-  translateY: 'block'
+  tintColor: 'block'
 };
 
 const extraTextStyles: Record<keyof ExtraNativeTextStyle, 'text'> = {

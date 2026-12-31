@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`markersPrototype toString should provide a string representation of own and inherited properties 1`] = `
 "Markers {

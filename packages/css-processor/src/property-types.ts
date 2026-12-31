@@ -77,8 +77,13 @@ export type CSSFlowedPropKey = Extract<
  */
 export type CSSUnimplementedNativePropKey = Extract<
   keyof TextStyle | keyof ViewStyle,
+  | 'backgroundImage'
+  | 'backgroundPosition'
+  | 'backgroundRepeat'
+  | 'backgroundSize'
   | 'boxSizing'
   | 'boxShadow'
+  | 'fontVariationSettings'
   | 'marginBlock'
   | 'marginBlockEnd'
   | 'marginBlockStart'

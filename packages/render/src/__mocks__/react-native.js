@@ -10,7 +10,7 @@ function getSizeWithHeaders(uri, headers, success, failure) {
         failure?.apply(null, new Error('Could not fetch image dimensions'));
         return;
       }
-      const match = /(\d+)x(\d+)/gi.exec(uri);
+      const match = /\/(\d+)x(\d+)/i.exec(uri);
       if (!match) {
         dimensions = [640, 360];
       } else {

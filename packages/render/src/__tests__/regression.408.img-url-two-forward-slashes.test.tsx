@@ -19,7 +19,7 @@ describe('RenderHTML component', () => {
         />
       );
       const image = UNSAFE_getByType(IMGElement);
-      expect(image).legacy_toHaveProp('source', { uri: 'https://domain.com/' });
+      expect(image.props.source).toEqual({ uri: 'https://domain.com/' });
     });
   });
 });

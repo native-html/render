@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`hoist function should comply with RFC002 example (hoisting)  1`] = `
 <TBlock tagName="a" nodeIndex={0} href="https://domain.com">

@@ -1,5 +1,4 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
 import RenderHTML from '../RenderHTML';
 import { render } from '@testing-library/react-native';
 
@@ -35,6 +34,6 @@ describe('RenderHTML component', () => {
       />
     );
     const text = getByText('hello world');
-    expect(StyleSheet.flatten(text)).toHaveStyle(letterSpacing3);
+    expect(text).toHaveStyle(letterSpacing3);
   });
 });

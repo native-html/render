@@ -68,7 +68,6 @@ android/keystores/debug.keystore
 !.yarn/patches
 !.yarn/releases
 !.yarn/plugins
-!.yarn/sdks
 !.yarn/versions
 
 # This Project

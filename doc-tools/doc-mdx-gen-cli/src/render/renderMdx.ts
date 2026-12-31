@@ -4,6 +4,7 @@ import path from 'path';
 import MDXDocument, { MDXDocMetadata } from './components/MDXDocument';
 import { createElement } from './createElement';
 import MDXRenderer from './MDXRenderer';
+import { LegacyRoot } from 'react-reconciler/constants';
 
 // renders the component
 async function renderMdx(
@@ -17,13 +18,30 @@ async function renderMdx(
     undefined as any
   ) as MDXDocument;
 
-  //@ts-ignore
-  const node = MDXRenderer.createContainer(container, undefined, false);
+  let uncaughtError: unknown;
+  const node = MDXRenderer.createContainer(
+    container,
+    LegacyRoot,
+    null,
+    false,
+    null,
+    '',
+    (error) => {
+      uncaughtError = error;
+    },
+    (error) => console.error(error),
+    (error) => console.error(error),
+    () => {},
+    null
+  );
 
   try {
     await new Promise<void>((resolve) => {
       MDXRenderer.updateContainer(element, node, null, resolve);
     });
+    if (uncaughtError) {
+      throw uncaughtError;
+    }
     await fs.writeFile(filePath, container.toMdx());
   } catch (e) {
     console.error(

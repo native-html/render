@@ -1,3 +1,6 @@
+// TypeScript 6 no longer loads every @types package: this one declares the
+// style modules imported below.
+/// <reference types="react-syntax-highlighter" />
 import createStylesheets, { HighlighterStylesheets } from './createStylesheets';
 import * as styles from 'react-syntax-highlighter/dist/esm/styles/hljs';
 

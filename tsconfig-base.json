@@ -1,6 +1,6 @@
 {
   "$schema": "http://json.schemastore.org/tsconfig",
-  "extends": "@tsconfig/react-native",
+  "extends": "@react-native/typescript-config",
   "compilerOptions": {
     "lib": ["ES2017"],
     "declaration": true,

@@ -80,7 +80,6 @@ function RenderLine({
   const content = (
     <Text
       numberOfLines={clipLines ? 1 : undefined}
-      lineBreakMode="tail"
       textBreakStrategy="simple"
       style={lineStyle}>
       {line.map((n, i) =>
@@ -205,18 +204,20 @@ function HighlighterContent({
     lines.length
   ]);
   const lineNumberStyle: TextStyle = useMemo(() => {
-    return StyleSheet.flatten([
-      containerStylesheet.text,
-      {
-        width: lineNumberWidth,
-        textAlign: 'center',
-        overflow: 'visible',
-        fontSize: syntheticLineNumberFontSize,
-        fontFamily: syntheticLineNumberFontFamily,
-        flexShrink: 0
-      },
-      userLineNumberStyle
-    ]);
+    return (
+      StyleSheet.flatten<StyleProp<TextStyle>>([
+        containerStylesheet.text,
+        {
+          width: lineNumberWidth,
+          textAlign: 'center',
+          overflow: 'visible',
+          fontSize: syntheticLineNumberFontSize,
+          fontFamily: syntheticLineNumberFontFamily,
+          flexShrink: 0
+        },
+        userLineNumberStyle
+      ]) ?? {}
+    );
   }, [
     containerStylesheet.text,
     lineNumberWidth,

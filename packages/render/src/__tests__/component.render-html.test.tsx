@@ -72,10 +72,7 @@ describe('RenderHTML', () => {
           contentWidth={contentWidth}
         />
       );
-      expect(UNSAFE_getByType(ImgTag)).legacy_toHaveProp(
-        'contentWidth',
-        contentWidth
-      );
+      expect(UNSAFE_getByType(ImgTag).props.contentWidth).toEqual(contentWidth);
       update(
         <RenderHTML
           source={{ html: '<img src="https://img.com/1" />' }}
@@ -83,8 +80,7 @@ describe('RenderHTML', () => {
           contentWidth={nextContentWidth}
         />
       );
-      expect(UNSAFE_getByType(ImgTag)).legacy_toHaveProp(
-        'contentWidth',
+      expect(UNSAFE_getByType(ImgTag).props.contentWidth).toEqual(
         nextContentWidth
       );
     });

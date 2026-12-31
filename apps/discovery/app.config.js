@@ -10,9 +10,7 @@ module.exports = {
     icon: './assets/images/icon.png',
     scheme: 'myapp',
     userInterfaceStyle: 'automatic',
-    splash: {
-      backgroundColor: '#6767e2'
-    },
+    plugins: [['expo-splash-screen', { backgroundColor: '#6767e2' }]],
     updates: {
       fallbackToCacheTimeout: 0
     },
