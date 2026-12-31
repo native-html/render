@@ -7,6 +7,10 @@ import {
   TRenderEngineProvider,
   RenderHTMLConfigProvider
 } from '@native-html/render';
+import {
+  TRenderEngineProvider as PreviousTRenderEngineProvider,
+  RenderHTMLConfigProvider as PreviousRenderHTMLConfigProvider
+} from '@native-html/render-previous';
 
 import Benchmark from './Benchmark';
 
@@ -25,12 +29,22 @@ export default function App() {
         tagsStyles={props.tagsStyles}
         classesStyles={props.classesStyles}>
         <RenderHTMLConfigProvider renderers={props.renderers}>
-          <Benchmark
-            html={html}
-            samples={config.samples}
+          {/* The previous release is a separate copy of render, with its own
+              contexts, so it gets the same providers. */}
+          <PreviousTRenderEngineProvider
+            ignoredDomTags={config.ignoredTags}
+            baseStyle={props.baseStyle}
             tagsStyles={props.tagsStyles}
-            classesStyles={props.classesStyles}
-          />
+            classesStyles={props.classesStyles}>
+            <PreviousRenderHTMLConfigProvider renderers={props.renderers}>
+              <Benchmark
+                html={html}
+                samples={config.samples}
+                tagsStyles={props.tagsStyles}
+                classesStyles={props.classesStyles}
+              />
+            </PreviousRenderHTMLConfigProvider>
+          </PreviousTRenderEngineProvider>
         </RenderHTMLConfigProvider>
       </TRenderEngineProvider>
     </SafeAreaView>
